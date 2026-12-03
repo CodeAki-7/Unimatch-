@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UniMatch – Find Your University Abroad | Top 5 Matches &amp; Scholarships</title>
+<meta name="description" content="UniMatch helps students find their top 5 universities abroad. Enter your grades, course and country to get matches, official links and scholarship info. Free and built by a student.">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1b2030;--mu:#667;--ac:#2f5bea;--bd:#e2e5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f2a;--tx:#eceef5;--mu:#9aa0b5;--ac:#7b9bff;--bd:#2c3040}}
+:root[data-theme="dark"]{--bg:#12141b;--card:#1c1f2a;--tx:#eceef5;--mu:#9aa0b5;--ac:#7b9bff;--bd:#2c3040}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+nav{display:flex;gap:4px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);overflow-x:auto;z-index:5}
+nav b{margin-right:auto;white-space:nowrap;padding:6px 4px}
+nav a{padding:6px 12px;border-radius:99px;color:var(--tx);text-decoration:none;white-space:nowrap;font-size:14px}
+nav a.on{background:var(--ac);color:#fff}
+main{max-width:760px;margin:0 auto;padding:16px}
+.page{display:none}.page.on{display:block}
+h1{font-size:28px;line-height:1.2;margin:8px 0}h2{margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:var(--ac);color:#fff;font-size:15px;text-decoration:none;cursor:pointer;margin:6px 6px 0 0}
+.wa{background:#1fa855}.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bd);margin-left:6px}
+.mu{color:var(--mu);font-size:14px}a{color:var(--ac)}
+#ads,#ads2{min-height:20px;margin:16px 0;text-align:center}
+</style>
+<!-- CUELINKS PLACEHOLDER: paste your Cuelinks script here, e.g.
+<script type="text/javascript">var cId='YOUR_CUELINKS_ID';(function(d,t){var s=document.createElement('script');s.type='text/javascript';s.async=true;s.src='https://cdn0.cuelinks.com/js/cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}());</script>
+(Cuelinks scripts are blocked inside the preview; they load once you host the file on your own site.) -->
+</head><body>
+<nav><b>🎓 UniMatch</b><a href="#home">Home</a><a href="#find">Find</a><a href="#scholarships">Scholarships</a><a href="#about">About</a></nav>
+<main>
+<section id="home" class="page">
+<h1>Find universities that fit your grades</h1>
+<p class="mu">Enter your class, percentage or GPA, course and a country. Get your top 5 matches with university and scholarship links.</p>
+<div class="card"><a class="btn" href="#find">Start matching →</a><p class="mu" id="count"></p></div>
+<div id="ads"><!-- Cuelinks / affiliate placeholder --></div>
+</section>
+
+<section id="find" class="page">
+<h2>Find my top 5</h2>
+<div class="card">
+<label>Your class / level</label>
+<select id="lvl"><option>12th / High school</option><option>Bachelor’s (final year / completed)</option><option>Master’s</option></select>
+<div class="row"><div><label>Score type</label><select id="stype"><option value="pct">Percentage (%)</option><option value="gpa">GPA (out of 4.0)</option><option value="gpa10">CGPA (out of 10)</option></select></div>
+<div><label>Your score</label><input id="score" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 78"></div></div>
+<label>Course area</label>
+<select id="course"><option value="">Any course</option><option value="C">Engineering / Computer Science</option><option value="B">Business / Management</option><option value="M">Medicine / Health</option><option value="S">Natural sciences</option><option value="A">Arts / Humanities</option><option value="L">Law / Social sciences</option></select>
+<label>Country</label><select id="country"></select>
+<button id="go">Show top 5</button>
+</div>
+<div id="out"></div>
+<div id="ads2"><!-- Cuelinks / affiliate placeholder --></div>
+</section>
+
+<section id="scholarships" class="page">
+<h2>Scholarships by country</h2>
+<p class="mu">Official or major national scholarship programmes. Each university also has its own funding, so check its page too.</p>
+<div id="schl"></div>
+</section>
+
+<section id="about" class="page">
+<h2>About this tool</h2>
+<div class="card"><p>UniMatch gives a quick shortlist, not an admission guarantee. Minimum GPA values are typical competitive levels for international applicants on a 4.0 scale and differ by course and year.</p>
+<p>Always confirm entry requirements, deadlines, English tests (IELTS/TOEFL) and fees on the university’s official site before applying.</p>
+<p class="mu">Percentage and 10-point CGPA are converted to a 4.0 estimate. Some outbound links may earn the site a small commission.</p></div>
+</section>
+</main>
+<script>
+var SC={"USA":["Fulbright","https://foreign.fulbrightonline.org"],"UK":["Chevening","https://www.chevening.org"],"Canada":["Educanada scholarships","https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng"],"Australia":["Australia Awards","https://www.dfat.gov.au/people-to-people/australia-awards"],"Germany":["DAAD","https://www.daad.de/en/study-and-research-in-germany/scholarships/"],"Netherlands":["Holland Scholarship","https://www.studyinnl.org/finances/holland-scholarship"],"Ireland":["Government of Ireland","https://www.educationinireland.com/en/scholarships/"],"Switzerland":["Swiss Excellence","https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html"],"Sweden":["Swedish Institute","https://si.se/en/apply/scholarships/"],"Singapore":["Singapore scholarships","https://www.moe.gov.sg/financial-matters/awards-scholarships"],"Japan":["MEXT","https://www.studyinjapan.go.jp/en/planning/scholarships/"],"South Korea":["GKS","https://www.studyinkorea.go.kr"],"China":["CSC","https://www.campuschina.org"],"Hong Kong":["HK Scholarship","https://www.studyinhongkong.edu.hk/en/scholarships/"],"France":["Campus France","https://www.campusfrance.org/en/scholarships"],"Italy":["Study in Italy","https://studyinitaly.esteri.it/en/call-for-applications"],"Spain":["Study in Spain","https://www.sepie.es/"],"Denmark":["Study in Denmark","https://studyindenmark.dk/study-options/tuition-fees-scholarships"],"Norway":["Study in Norway","https://www.studyinnorway.no/scholarships"],"Finland":["Study in Finland","https://www.studyinfinland.fi/scholarships"],"Belgium":["Study in Belgium","https://www.studyinbelgium.be/en/scholarships"],"New Zealand":["NZ Scholarships","https://www.studyinnewzealand.govt.nz/how-to-apply/scholarships"]};
+var RAW="#USA\nMassachusetts Institute of Technology|mit.edu|3.9|CSB\nStanford University|stanford.edu|3.9|CBSMAL\nHarvard University|harvard.edu|3.9|BMSALC\nCaltech|caltech.edu|3.9|CS\nPrinceton University|princeton.edu|3.9|CSAL\nYale University|yale.edu|3.9|MALBS\nColumbia University|columbia.edu|3.8|CBMALS\nUniversity of Chicago|uchicago.edu|3.8|BSAL\nUniversity of Pennsylvania|upenn.edu|3.8|BMLCA\nDuke University|duke.edu|3.8|MBCSL\nJohns Hopkins University|jhu.edu|3.8|MSC\nNorthwestern University|northwestern.edu|3.8|CBLA\nCornell University|cornell.edu|3.7|CBSMA\nCarnegie Mellon University|cmu.edu|3.7|CB\nUC Berkeley|berkeley.edu|3.7|CBSL\nUCLA|ucla.edu|3.6|MBSAL\nUC San Diego|ucsd.edu|3.5|CSM\nUniversity of Michigan|umich.edu|3.5|CBMSL\nNew York University|nyu.edu|3.5|BALC\nGeorgia Tech|gatech.edu|3.5|C\nUT Austin|utexas.edu|3.4|CBSL\nUniversity of Washington|washington.edu|3.4|CMS\nBoston University|bu.edu|3.4|BMLA\nUniv. of Illinois Urbana-Champaign|illinois.edu|3.3|CBS\nNortheastern University|northeastern.edu|3.3|CB\nUniv. of Wisconsin-Madison|wisc.edu|3.3|CSBL\nPurdue University|purdue.edu|3.2|CS\nUniversity of Florida|ufl.edu|3.2|CMS\nVirginia Tech|vt.edu|3.1|C\nUMass Amherst|umass.edu|3.1|CS\nOhio State University|osu.edu|3.0|CBMS\nPenn State|psu.edu|3.0|CBS\nTexas A&M University|tamu.edu|3.0|CS\nRutgers University|rutgers.edu|3.0|CBL\nMichigan State University|msu.edu|3.0|SBM\nUniversity of Minnesota|umn.edu|3.0|CSM\nUniv. of Colorado Boulder|colorado.edu|3.0|CS\nIndiana University|indiana.edu|2.9|BAL\nArizona State University|asu.edu|2.8|CBA\nSan Jose State University|sjsu.edu|2.7|CB\n#UK\nUniversity of Oxford|ox.ac.uk|3.8|CBMSAL\nUniversity of Cambridge|cam.ac.uk|3.8|CBMSAL\nImperial College London|imperial.ac.uk|3.7|CMSB\nUniversity College London|ucl.ac.uk|3.5|CBMSAL\nLSE|lse.ac.uk|3.6|BL\nUniversity of Edinburgh|ed.ac.uk|3.4|CBMSAL\nSt Andrews|st-andrews.ac.uk|3.4|SAL\nKing’s College London|kcl.ac.uk|3.3|MBLSA\nUniversity of Bristol|bristol.ac.uk|3.3|CMSA\nUniversity of Warwick|warwick.ac.uk|3.3|CBL\nDurham University|durham.ac.uk|3.3|SALB\nUniversity of Manchester|manchester.ac.uk|3.2|CBMSL\nUniversity of Exeter|exeter.ac.uk|3.1|BSA\nUniversity of Bath|bath.ac.uk|3.1|CB\nUniversity of Glasgow|gla.ac.uk|3.0|CMSA\nUniv. of Southampton|southampton.ac.uk|3.0|CMS\nUniv. of Birmingham|birmingham.ac.uk|3.0|CBMS\nUniversity of Leeds|leeds.ac.uk|3.0|CBMAL\nUniv. of Sheffield|sheffield.ac.uk|3.0|CSM\nUniv. of Nottingham|nottingham.ac.uk|3.0|CBMS\nQueen Mary London|qmul.ac.uk|3.0|MBL\nLancaster University|lancaster.ac.uk|2.9|BCL\nUniv. of Liverpool|liverpool.ac.uk|2.9|MCS\nCardiff University|cardiff.ac.uk|2.9|MCB\nUniv. of Strathclyde|strath.ac.uk|2.8|CB\n#Canada\nUniversity of Toronto|utoronto.ca|3.6|CBMSAL\nUniv. of British Columbia|ubc.ca|3.5|CBMSAL\nMcGill University|mcgill.ca|3.5|CMSBAL\nUniversity of Waterloo|uwaterloo.ca|3.5|CS\nMcMaster University|mcmaster.ca|3.3|MCBS\nQueen’s University|queensu.ca|3.3|CBLM\nUniv. of Alberta|ualberta.ca|3.2|CMS\nUniversité de Montréal|umontreal.ca|3.2|MSL\nWestern University|uwo.ca|3.2|BMC\nUniv. of Calgary|ucalgary.ca|3.0|CMS\nUniversity of Ottawa|uottawa.ca|3.0|CLM\nSimon Fraser University|sfu.ca|3.0|CBS\nUniv. of Victoria|uvic.ca|3.0|CSA\nToronto Metropolitan Univ.|torontomu.ca|3.0|CB\nDalhousie University|dal.ca|2.9|MCS\nUniversité Laval|ulaval.ca|2.9|MSL\nYork University|yorku.ca|2.8|BLC\nUniv. of Manitoba|umanitoba.ca|2.8|MCS\nUniv. of Saskatchewan|usask.ca|2.8|MCS\nConcordia University|concordia.ca|2.7|CBA\n#Australia\nUniversity of Melbourne|unimelb.edu.au|3.4|CBMSAL\nAustralian National University|anu.edu.au|3.4|CSL\nUniversity of Sydney|sydney.edu.au|3.3|CBMSAL\nUNSW Sydney|unsw.edu.au|3.3|CBS\nMonash University|monash.edu|3.2|CBMSL\nUniv. of Queensland|uq.edu.au|3.2|CBMS\nUniv. of Western Australia|uwa.edu.au|3.0|CMS\nUniv. of Adelaide|adelaide.edu.au|3.0|CMB\nUTS|uts.edu.au|3.0|CBL\nRMIT University|rmit.edu.au|2.8|CBA\nMacquarie University|mq.edu.au|2.8|BLA\nQUT|qut.edu.au|2.8|CBL\nDeakin University|deakin.edu.au|2.7|BCM\nCurtin University|curtin.edu.au|2.7|CB\nGriffith University|griffith.edu.au|2.7|BCM\n#Germany\nTU Munich|tum.de|3.5|CSM\nLMU Munich|lmu.de|3.3|MSAL\nHeidelberg University|uni-heidelberg.de|3.3|MSA\nRWTH Aachen|rwth-aachen.de|3.3|C\nUniversity of Mannheim|uni-mannheim.de|3.3|BL\nHumboldt University Berlin|hu-berlin.de|3.2|SAL\nKIT Karlsruhe|kit.edu|3.2|C\nUniv. of Freiburg|uni-freiburg.de|3.1|SMA\nUniv. of Bonn|uni-bonn.de|3.1|SAL\nTU Darmstadt|tu-darmstadt.de|3.1|C\nTU Berlin|tu-berlin.de|3.0|C\nFreie Universität Berlin|fu-berlin.de|3.0|SAL\nUniv. of Göttingen|uni-goettingen.de|3.0|SAL\nUniv. of Hamburg|uni-hamburg.de|3.0|SBL\nGoethe Univ. Frankfurt|uni-frankfurt.de|3.0|BSL\nUniv. of Stuttgart|uni-stuttgart.de|3.0|C\nTU Dresden|tu-dresden.de|3.0|CS\nUniv. of Münster|uni-muenster.de|3.0|SLM\n#Netherlands\nDelft University of Technology|tudelft.nl|3.3|C\nEindhoven Univ. of Technology|tue.nl|3.2|C\nUniv. of Amsterdam|uva.nl|3.2|BLSA\nUtrecht University|uu.nl|3.2|SMLA\nLeiden University|universiteitleiden.nl|3.2|LSA\nErasmus University Rotterdam|eur.nl|3.2|BLM\nWageningen University|wur.nl|3.1|S\nUniv. of Groningen|rug.nl|3.0|SMBL\nVU Amsterdam|vu.nl|3.0|SBLM\nUniv. of Twente|utwente.nl|3.0|C\n#Ireland\nTrinity College Dublin|tcd.ie|3.3|CBMSAL\nUniversity College Dublin|ucd.ie|3.1|CBMSL\nUniv. of Galway|universityofgalway.ie|2.9|CMS\nUniv. College Cork|ucc.ie|2.9|CMB\nDublin City University|dcu.ie|2.9|CB\nMaynooth University|maynoothuniversity.ie|2.8|SAL\n#Switzerland\nETH Zurich|ethz.ch|3.7|CS\nEPFL|epfl.ch|3.6|CS\nUniversity of Zurich|uzh.ch|3.4|MBLSA\nUniv. of Geneva|unige.ch|3.2|MLS\nUniv. of Bern|unibe.ch|3.2|MS\nUniv. of Lausanne|unil.ch|3.2|BLS\n#Sweden\nKTH|kth.se|3.2|C\nChalmers|chalmers.se|3.2|C\nLund University|lunduniversity.lu.se|3.2|CMSL\nUppsala University|uu.se|3.2|MSLA\nStockholm University|su.se|3.0|SLA\nUniv. of Gothenburg|gu.se|3.0|SBL\n#Singapore\nNational Univ. of Singapore|nus.edu.sg|3.6|CBMSL\nNanyang Tech. Univ.|ntu.edu.sg|3.5|CBS\nSingapore Management Univ.|smu.edu.sg|3.3|BL\nSUTD|sutd.edu.sg|3.3|C\n#Japan\nUniversity of Tokyo|u-tokyo.ac.jp|3.5|CSMAL\nKyoto University|kyoto-u.ac.jp|3.5|CSMA\nOsaka University|osaka-u.ac.jp|3.2|CSM\nTokyo Institute of Technology|isct.ac.jp|3.2|C\nTohoku University|tohoku.ac.jp|3.1|CSM\nNagoya University|nagoya-u.ac.jp|3.1|CSM\nWaseda University|waseda.jp|3.0|BLA\nKeio University|keio.ac.jp|3.0|BLM\n#South Korea\nSeoul National University|snu.ac.kr|3.4|CBMSL\nKAIST|kaist.ac.kr|3.4|CS\nPOSTECH|postech.ac.kr|3.3|CS\nYonsei University|yonsei.ac.kr|3.2|BMLC\nKorea University|korea.ac.kr|3.2|BLC\nHanyang University|hanyang.ac.kr|3.0|CB\n#China\nTsinghua University|tsinghua.edu.cn|3.5|CBS\nPeking University|pku.edu.cn|3.5|SALB\nFudan University|fudan.edu.cn|3.3|BMSL\nShanghai Jiao Tong Univ.|sjtu.edu.cn|3.3|CBM\nZhejiang University|zju.edu.cn|3.2|CSM\nUSTC|ustc.edu.cn|3.2|CS\nNanjing University|nju.edu.cn|3.1|SAL\nWuhan University|whu.edu.cn|3.0|CSL\n#Hong Kong\nUniversity of Hong Kong|hku.hk|3.4|BMLSA\nCUHK|cuhk.edu.hk|3.3|BMCS\nHKUST|hkust.edu.hk|3.3|CBS\n#France\nUniversité PSL|psl.eu|3.4|CSA\nÉcole Polytechnique|polytechnique.edu|3.5|C\nSciences Po|sciencespo.fr|3.3|L\nSorbonne University|sorbonne-universite.fr|3.2|SMA\nParis-Saclay University|universite-paris-saclay.fr|3.2|CSM\nUniv. Grenoble Alpes|univ-grenoble-alpes.fr|3.0|CS\nUniversité Lyon 1|univ-lyon1.fr|3.0|SM\nAix-Marseille University|univ-amu.fr|3.0|SMA\n#Italy\nPolitecnico di Milano|polimi.it|3.1|C\nBocconi University|unibocconi.eu|3.3|BL\nPolitecnico di Torino|polito.it|3.0|C\nUniv. of Bologna|unibo.it|3.0|CBSLA\nSapienza Rome|uniroma1.it|3.0|CSMA\nUniv. of Padua|unipd.it|3.0|SMC\n#Spain\nPompeu Fabra University|upf.edu|3.1|BLC\nUniv. of Barcelona|ub.edu|3.0|MSA\nAutonomous Univ. Barcelona|uab.cat|3.0|SML\nUniv. of Navarra|unav.edu|3.0|BML\nComplutense Madrid|ucm.es|2.9|SAL\n#Denmark\nUniv. of Copenhagen|ku.dk|3.2|MSL\nDTU|dtu.dk|3.2|C\nAarhus University|au.dk|3.1|SBL\nCopenhagen Business School|cbs.dk|3.1|B\nAalborg University|aau.dk|2.9|CB\n#Norway\nUniversity of Oslo|uio.no|3.1|MSL\nNTNU|ntnu.edu|3.1|CS\nUniv. of Bergen|uib.no|3.0|SML\n#Finland\nUniv. of Helsinki|helsinki.fi|3.2|MSL\nAalto University|aalto.fi|3.2|CB\nTampere University|tuni.fi|3.0|CM\nUniv. of Turku|utu.fi|2.9|MS\nUniv. of Oulu|oulu.fi|2.9|CS\n#Belgium\nKU Leuven|kuleuven.be|3.2|CMSBL\nGhent University|ugent.be|3.0|CMS\nUCLouvain|uclouvain.be|3.0|CBS\nULB Brussels|ulb.be|2.9|MSL\nVUB Brussels|vub.be|2.9|CSL\n#New Zealand\nUniversity of Auckland|auckland.ac.nz|3.1|CBMS\nUniversity of Otago|otago.ac.nz|3.0|MS\nVictoria Univ. of Wellington|wgtn.ac.nz|2.9|BLA\nUniv. of Canterbury|canterbury.ac.nz|2.8|CS\nMassey University|massey.ac.nz|2.7|BCS\nUniv. of Waikato|waikato.ac.nz|2.7|BCL";
+var U=[],cc="";RAW.split("\n").forEach(function(l){if(l[0]=="#")cc=l.slice(1);else{var p=l.split("|");U.push({n:p[0],d:p[1],g:+p[2],f:p[3],c:cc})}});
+var $=function(i){return document.getElementById(i)};
+var cs=Object.keys(SC).sort();$("country").innerHTML='<option value="">All countries</option>'+cs.map(function(c){return"<option>"+c+"</option>"}).join("");
+$("count").textContent=U.length+" universities in "+cs.length+" countries, with scholarship links.";
+$("schl").innerHTML=cs.map(function(c){return'<div class="card"><b>'+c+'</b><br><a href="'+SC[c][1]+'" target="_blank" rel="noopener">'+SC[c][0]+' ↗</a></div>'}).join("");
+function show(){var h=(location.hash||"#home").slice(1);if(!$(h))h="home";document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==h)});document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+h)});window.scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+function toGpa(v,t){var g=t=="pct"?2+(v-50)*0.05:t=="gpa10"?2+(v*10-50)*0.05:v;return Math.max(0,Math.min(4,g))}
+var last="";
+$("go").onclick=function(){
+var v=parseFloat($("score").value),t=$("stype").value,o=$("out");
+if(isNaN(v)||v<=0||(t=="gpa"&&v>4)||(t=="gpa10"&&v>10)||(t=="pct"&&v>100)){o.innerHTML='<div class="card">Please enter a valid score.</div>';return}
+var g=toGpa(v,t),cr=$("course").value,co=$("country").value;
+var r=U.filter(function(u){return(!co||u.c==co)&&(!cr||u.f.indexOf(cr)>-1)&&g>=u.g-0.3});
+r.forEach(function(u){u.s=g>=u.g?(g-u.g>=0.4?"Safe":"Match"):"Reach"});
+r.sort(function(a,b){var ra=a.s=="Reach"?1:0,rb=b.s=="Reach"?1:0;return ra-rb||b.g-a.g});
+r=r.slice(0,5);
+if(!r.length){o.innerHTML='<div class="card">No matches. Try another country or course.</div>';return}
+var cn=$("course").options[$("course").selectedIndex].text,txt="My top university matches ("+cn+", "+$("lvl").value+", est. GPA "+g.toFixed(1)+"/4.0):\n";
+o.innerHTML='<p class="mu">Your estimated GPA: '+g.toFixed(2)+' / 4.0</p>'+r.map(function(u,i){
+var s=SC[u.c],q="https://www.google.com/search?q="+encodeURIComponent(u.n+" international student scholarships");
+txt+=(i+1)+". "+u.n+" ("+u.c+") https://"+u.d+"\n";
+return'<div class="card"><b>'+(i+1)+'. '+u.n+'</b><span class="tag">'+u.s+'</span><div class="mu">'+u.c+' · typical min GPA '+u.g.toFixed(1)+'</div><a class="btn" href="https://www.'+u.d.replace(/^www\./,"")+'" target="_blank" rel="noopener">University site</a><a class="btn ghost" href="'+q+'" target="_blank" rel="noopener">University scholarships</a><a class="btn ghost" href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a></div>'}).join("")+
+'<a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>';
+last=txt+"Find yours: "+location.href.split("#")[0];
+$("wa").href="https://wa.me/?text="+encodeURIComponent(last);
+};
+</script>
+</body></html>
