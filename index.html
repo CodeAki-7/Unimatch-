@@ -32,7 +32,7 @@ button,.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;b
 <script type="text/javascript">var cId='YOUR_CUELINKS_ID';(function(d,t){var s=document.createElement('script');s.type='text/javascript';s.async=true;s.src='https://cdn0.cuelinks.com/js/cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}());</script>
 (Cuelinks scripts are blocked inside the preview; they load once you host the file on your own site.) -->
 </head><body>
-<nav><b>🎓 UniMatch</b><a href="#home">Home</a><a href="#find">Find</a><a href="#scholarships">Scholarships</a><a href="#about">About</a></nav>
+<nav><b>🎓 UniMatch</b><a href="#home">Home</a><a href="#find">Find</a><a href="#scholarships">Scholarships</a><a href="#about">About</a><a href="#guide">Guide</a></nav>
 <main>
 <section id="home" class="page">
 <h1>Find universities that fit your grades</h1>
@@ -69,6 +69,195 @@ button,.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;b
 <p>Always confirm entry requirements, deadlines, English tests (IELTS/TOEFL) and fees on the university’s official site before applying.</p>
 <p class="mu">Percentage and 10-point CGPA are converted to a 4.0 estimate. Some outbound links may earn the site a small commission.</p></div>
 </section>
+  <section class="page um-guide" id="guide">
+<style>
+.um-guide{margin:24px 0;color:var(--tx,#1b2030);font:15px/1.6 system-ui,sans-serif}
+.um-guide h2{font-size:22px;margin:28px 0 6px}
+.um-guide h3{font-size:16px;margin:0 0 6px}
+.um-guide .um-box{background:var(--card,#fff);border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px;margin:10px 0}
+.um-guide p,.um-guide li{color:var(--mu,#667);margin:4px 0}
+.um-guide input,.um-guide select{width:100%;padding:11px;border-radius:8px;border:1px solid rgba(128,128,128,.4);font:inherit;background:transparent;color:inherit;margin:4px 0}
+.um-guide button{border:0;border-radius:8px;padding:11px 16px;background:var(--ac,#2f3fa8);color:#fff;font:inherit;cursor:pointer;margin-top:6px}
+.um-guide .um-out{font-weight:600;color:var(--tx,#1b2030);margin-top:10px}
+.um-guide table{width:100%;border-collapse:collapse;font-size:14px}
+.um-guide td,.um-guide th{padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top}
+.um-guide a{color:var(--ac,#2f3fa8)}
+.um-guide .um-wrap{overflow-x:auto}
+</style>
+
+<h2>Convert your marks to GPA (approx.)</h2>
+<div class="um-box">
+  <label for="umType">Your score type</label>
+  <select id="umType">
+    <option value="pct">Percentage (%)</option>
+    <option value="cgpa10">CGPA (out of 10)</option>
+  </select>
+  <label for="umVal">Your score</label>
+  <input id="umVal" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 78 or 8.2">
+  <button type="button" onclick="umConvert()">Convert</button>
+  <div class="um-out" id="umRes"></div>
+  <p>This is a rough estimate only. Each university, and services like WES, may convert differently. Always check the university's own grade-conversion page.</p>
+</div>
+
+<div class="um-box um-wrap">
+  <h3>How grades compare across countries</h3>
+  <table>
+    <tr><th>Country</th><th>Grading system</th></tr>
+    <tr><td>USA / Canada</td><td>GPA out of 4.0 (Canada sometimes also uses percentages or 4.3 / 4.5 scales)</td></tr>
+    <tr><td>UK</td><td>Degree classes: First (70%+), 2:1 (60-69%), 2:2 (50-59%), Third (40-49%)</td></tr>
+    <tr><td>Australia</td><td>GPA out of 7.0 at many universities, or percentage / HD-D-C-P bands</td></tr>
+    <tr><td>Germany</td><td>1.0 is best and 4.0 is the minimum pass, so lower is better</td></tr>
+    <tr><td>Ireland</td><td>Honours classes, similar to the UK (First, 2.1, 2.2, Third)</td></tr>
+  </table>
+</div>
+
+<h2>How admissions work by country</h2>
+<div class="um-box um-wrap">
+  <table>
+    <tr><th>Country</th><th>Typical requirements</th></tr>
+    <tr><td>USA</td><td>Application (Common App or the university's own), transcripts, essays, recommendation letters, English test. SAT/ACT is optional or required depending on the university. Many have separate scholarship and financial aid forms.</td></tr>
+    <tr><td>UK</td><td>Apply through UCAS for undergraduate (direct for most postgraduate). Personal statement, references, predicted or final marks, English test. Check early deadlines for Oxford, Cambridge and medicine.</td></tr>
+    <tr><td>Canada</td><td>Apply directly or via provincial portals (for example OUAC in Ontario). Marks, English test, and for some programs a statement or supplementary form.</td></tr>
+    <tr><td>Australia</td><td>Apply directly or through an agent. Marks, English test, and a Genuine Student statement for the student visa. Intakes are usually February and July.</td></tr>
+    <tr><td>Germany</td><td>Many public universities have low or no tuition. Apply directly or via uni-assist. Indian applicants may need to show recognised qualifications and sometimes an APS certificate. Check whether the program is taught in English or German.</td></tr>
+    <tr><td>Ireland</td><td>Undergraduate applications go through CAO, postgraduate usually direct. Marks, English test, and sometimes a personal statement.</td></tr>
+  </table>
+  <p>Rules and deadlines change every year. Treat this as a starting guide and confirm on each university's official admissions page.</p>
+</div>
+
+<h2>University admission details</h2>
+<input id="umSearch" type="search" placeholder="Search university or country" oninput="umRender()">
+<div id="umList"></div>
+
+<script>
+function umConvert(){
+  var t=document.getElementById('umType').value;
+  var v=parseFloat(document.getElementById('umVal').value);
+  var r=document.getElementById('umRes');
+  if(isNaN(v)||v<=0){r.textContent='Enter your score first.';return;}
+  var g;
+  if(t==='pct'){
+    if(v>100){r.textContent='Percentage cannot be above 100.';return;}
+    g=v/100*4;
+  }else{
+    if(v>10){r.textContent='CGPA cannot be above 10.';return;}
+    g=v/10*4;
+  }
+  g=Math.min(4,Math.round(g*100)/100);
+  r.textContent='Approx. GPA: '+g.toFixed(2)+' / 4.0';
+}
+
+/* ADD UNIVERSITIES HERE. Copy one line, edit it, keep the commas.
+   Fill gpa, tests, deadline ONLY from the university's official page. */
+var UM_UNIS=[
+ {name:"Massachusetts Institute of Technology",country:"USA",url:"https://mit.edu",gpa:"",tests:"",deadline:""},
+ {name:"Stanford University",country:"USA",url:"https://stanford.edu",gpa:"",tests:"",deadline:""},
+ {name:"Harvard University",country:"USA",url:"https://harvard.edu",gpa:"",tests:"",deadline:""},
+ {name:"California Institute of Technology",country:"USA",url:"https://caltech.edu",gpa:"",tests:"",deadline:""},
+ {name:"Princeton University",country:"USA",url:"https://princeton.edu",gpa:"",tests:"",deadline:""},
+ {name:"Yale University",country:"USA",url:"https://yale.edu",gpa:"",tests:"",deadline:""},
+ {name:"Columbia University",country:"USA",url:"https://columbia.edu",gpa:"",tests:"",deadline:""},
+ {name:"Cornell University",country:"USA",url:"https://cornell.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Pennsylvania",country:"USA",url:"https://upenn.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Chicago",country:"USA",url:"https://uchicago.edu",gpa:"",tests:"",deadline:""},
+ {name:"UC Berkeley",country:"USA",url:"https://berkeley.edu",gpa:"",tests:"",deadline:""},
+ {name:"UCLA",country:"USA",url:"https://ucla.edu",gpa:"",tests:"",deadline:""},
+ {name:"UC San Diego",country:"USA",url:"https://ucsd.edu",gpa:"",tests:"",deadline:""},
+ {name:"Carnegie Mellon University",country:"USA",url:"https://cmu.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Michigan",country:"USA",url:"https://umich.edu",gpa:"",tests:"",deadline:""},
+ {name:"New York University",country:"USA",url:"https://nyu.edu",gpa:"",tests:"",deadline:""},
+ {name:"Georgia Institute of Technology",country:"USA",url:"https://gatech.edu",gpa:"",tests:"",deadline:""},
+ {name:"Purdue University",country:"USA",url:"https://purdue.edu",gpa:"",tests:"",deadline:""},
+ {name:"Arizona State University",country:"USA",url:"https://asu.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Texas at Austin",country:"USA",url:"https://utexas.edu",gpa:"",tests:"",deadline:""},
+ {name:"Northeastern University",country:"USA",url:"https://northeastern.edu",gpa:"",tests:"",deadline:""},
+ {name:"Boston University",country:"USA",url:"https://bu.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Southern California",country:"USA",url:"https://usc.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Illinois Urbana-Champaign",country:"USA",url:"https://illinois.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Washington",country:"USA",url:"https://washington.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Oxford",country:"UK",url:"https://ox.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Cambridge",country:"UK",url:"https://cam.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"Imperial College London",country:"UK",url:"https://imperial.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University College London",country:"UK",url:"https://ucl.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Edinburgh",country:"UK",url:"https://ed.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Manchester",country:"UK",url:"https://manchester.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"King's College London",country:"UK",url:"https://kcl.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"London School of Economics",country:"UK",url:"https://lse.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Bristol",country:"UK",url:"https://bristol.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Warwick",country:"UK",url:"https://warwick.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Glasgow",country:"UK",url:"https://gla.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"Durham University",country:"UK",url:"https://durham.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Sheffield",country:"UK",url:"https://sheffield.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Leeds",country:"UK",url:"https://leeds.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Birmingham",country:"UK",url:"https://birmingham.ac.uk",gpa:"",tests:"",deadline:""},
+ {name:"University of Toronto",country:"Canada",url:"https://utoronto.ca",gpa:"",tests:"",deadline:""},
+ {name:"University of British Columbia",country:"Canada",url:"https://ubc.ca",gpa:"",tests:"",deadline:""},
+ {name:"McGill University",country:"Canada",url:"https://mcgill.ca",gpa:"",tests:"",deadline:""},
+ {name:"University of Waterloo",country:"Canada",url:"https://uwaterloo.ca",gpa:"",tests:"",deadline:""},
+ {name:"University of Alberta",country:"Canada",url:"https://ualberta.ca",gpa:"",tests:"",deadline:""},
+ {name:"McMaster University",country:"Canada",url:"https://mcmaster.ca",gpa:"",tests:"",deadline:""},
+ {name:"Queen's University",country:"Canada",url:"https://queensu.ca",gpa:"",tests:"",deadline:""},
+ {name:"York University",country:"Canada",url:"https://yorku.ca",gpa:"",tests:"",deadline:""},
+ {name:"Simon Fraser University",country:"Canada",url:"https://sfu.ca",gpa:"",tests:"",deadline:""},
+ {name:"University of Calgary",country:"Canada",url:"https://ucalgary.ca",gpa:"",tests:"",deadline:""},
+ {name:"University of Ottawa",country:"Canada",url:"https://uottawa.ca",gpa:"",tests:"",deadline:""},
+ {name:"Dalhousie University",country:"Canada",url:"https://dal.ca",gpa:"",tests:"",deadline:""},
+ {name:"University of Melbourne",country:"Australia",url:"https://unimelb.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"University of Sydney",country:"Australia",url:"https://sydney.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"UNSW Sydney",country:"Australia",url:"https://unsw.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"Australian National University",country:"Australia",url:"https://anu.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"Monash University",country:"Australia",url:"https://monash.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Queensland",country:"Australia",url:"https://uq.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"University of Western Australia",country:"Australia",url:"https://uwa.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"University of Adelaide",country:"Australia",url:"https://adelaide.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"University of Technology Sydney",country:"Australia",url:"https://uts.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"RMIT University",country:"Australia",url:"https://rmit.edu.au",gpa:"",tests:"",deadline:""},
+ {name:"Technical University of Munich",country:"Germany",url:"https://tum.de",gpa:"",tests:"",deadline:""},
+ {name:"LMU Munich",country:"Germany",url:"https://lmu.de",gpa:"",tests:"",deadline:""},
+ {name:"Heidelberg University",country:"Germany",url:"https://uni-heidelberg.de",gpa:"",tests:"",deadline:""},
+ {name:"Humboldt University of Berlin",country:"Germany",url:"https://hu-berlin.de",gpa:"",tests:"",deadline:""},
+ {name:"Free University of Berlin",country:"Germany",url:"https://fu-berlin.de",gpa:"",tests:"",deadline:""},
+ {name:"TU Berlin",country:"Germany",url:"https://tu-berlin.de",gpa:"",tests:"",deadline:""},
+ {name:"RWTH Aachen University",country:"Germany",url:"https://rwth-aachen.de",gpa:"",tests:"",deadline:""},
+ {name:"Karlsruhe Institute of Technology",country:"Germany",url:"https://kit.edu",gpa:"",tests:"",deadline:""},
+ {name:"University of Stuttgart",country:"Germany",url:"https://uni-stuttgart.de",gpa:"",tests:"",deadline:""},
+ {name:"University of Freiburg",country:"Germany",url:"https://uni-freiburg.de",gpa:"",tests:"",deadline:""},
+ {name:"TU Dresden",country:"Germany",url:"https://tu-dresden.de",gpa:"",tests:"",deadline:""},
+ {name:"Trinity College Dublin",country:"Ireland",url:"https://tcd.ie",gpa:"",tests:"",deadline:""},
+ {name:"University College Dublin",country:"Ireland",url:"https://ucd.ie",gpa:"",tests:"",deadline:""},
+ {name:"University of Galway",country:"Ireland",url:"https://universityofgalway.ie",gpa:"",tests:"",deadline:""},
+ {name:"University College Cork",country:"Ireland",url:"https://ucc.ie",gpa:"",tests:"",deadline:""},
+ {name:"Dublin City University",country:"Ireland",url:"https://dcu.ie",gpa:"",tests:"",deadline:""},
+ {name:"Technological University Dublin",country:"Ireland",url:"https://tudublin.ie",gpa:"",tests:"",deadline:""},
+ {name:"National University of Singapore",country:"Other",url:"https://nus.edu.sg",gpa:"",tests:"",deadline:""},
+ {name:"Nanyang Technological University",country:"Other",url:"https://ntu.edu.sg",gpa:"",tests:"",deadline:""},
+ {name:"ETH Zurich",country:"Other",url:"https://ethz.ch",gpa:"",tests:"",deadline:""},
+ {name:"TU Delft",country:"Other",url:"https://tudelft.nl",gpa:"",tests:"",deadline:""},
+ {name:"University of Amsterdam",country:"Other",url:"https://uva.nl",gpa:"",tests:"",deadline:""},
+ {name:"University of Auckland",country:"Other",url:"https://auckland.ac.nz",gpa:"",tests:"",deadline:""},
+ {name:"KTH Royal Institute of Technology",country:"Other",url:"https://kth.se",gpa:"",tests:"",deadline:""},
+ {name:"University of Hong Kong",country:"Other",url:"https://hku.hk",gpa:"",tests:"",deadline:""}
+];
+
+function umEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
+function umRender(){
+  var q=document.getElementById('umSearch').value.toLowerCase();
+  var out='';
+  UM_UNIS.forEach(function(u){
+    if((u.name+' '+u.country).toLowerCase().indexOf(q)===-1)return;
+    out+='<div class="um-box"><h3>'+umEsc(u.name)+' <span style="font-weight:400">('+umEsc(u.country)+')</span></h3>'+
+      '<p>Minimum GPA: '+(u.gpa?umEsc(u.gpa):'check official site')+'</p>'+
+      '<p>Tests: '+(u.tests?umEsc(u.tests):'check official site')+'</p>'+
+      '<p>Deadline: '+(u.deadline?umEsc(u.deadline):'check official site')+'</p>'+
+      '<p><a href="'+umEsc(u.url)+'" target="_blank" rel="noopener">Official website</a></p></div>';
+  });
+  document.getElementById('umList').innerHTML=out||'<p>No match found.</p>';
+}
+umRender();
+</script>
+  </section>
+  
 </main>
 <script>
 var SC={"USA":["Fulbright","https://foreign.fulbrightonline.org"],"UK":["Chevening","https://www.chevening.org"],"Canada":["Educanada scholarships","https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng"],"Australia":["Australia Awards","https://www.dfat.gov.au/people-to-people/australia-awards"],"Germany":["DAAD","https://www.daad.de/en/study-and-research-in-germany/scholarships/"],"Netherlands":["Holland Scholarship","https://www.studyinnl.org/finances/holland-scholarship"],"Ireland":["Government of Ireland","https://www.educationinireland.com/en/scholarships/"],"Switzerland":["Swiss Excellence","https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html"],"Sweden":["Swedish Institute","https://si.se/en/apply/scholarships/"],"Singapore":["Singapore scholarships","https://www.moe.gov.sg/financial-matters/awards-scholarships"],"Japan":["MEXT","https://www.studyinjapan.go.jp/en/planning/scholarships/"],"South Korea":["GKS","https://www.studyinkorea.go.kr"],"China":["CSC","https://www.campuschina.org"],"Hong Kong":["HK Scholarship","https://www.studyinhongkong.edu.hk/en/scholarships/"],"France":["Campus France","https://www.campusfrance.org/en/scholarships"],"Italy":["Study in Italy","https://studyinitaly.esteri.it/en/call-for-applications"],"Spain":["Study in Spain","https://www.sepie.es/"],"Denmark":["Study in Denmark","https://studyindenmark.dk/study-options/tuition-fees-scholarships"],"Norway":["Study in Norway","https://www.studyinnorway.no/scholarships"],"Finland":["Study in Finland","https://www.studyinfinland.fi/scholarships"],"Belgium":["Study in Belgium","https://www.studyinbelgium.be/en/scholarships"],"New Zealand":["NZ Scholarships","https://www.studyinnewzealand.govt.nz/how-to-apply/scholarships"]};
